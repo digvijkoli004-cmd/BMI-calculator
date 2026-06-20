@@ -1,0 +1,167 @@
+<html>
+    <head>
+        <title>
+            BMI calculator
+        </title>
+        <link rel="stylesheet"   href="mystyle.css"/>
+
+        <script>
+            function check(event)
+            { 
+             event.preventDefault();
+
+             let name=document.getElementById("id_name");
+             let age=document.getElementById("id_age");
+             let wt=document.getElementById("id_wt");
+             let ft=document.getElementById("id_ft");
+             let inch=document.getElementById("id_inch");
+
+             if(name.value==="")
+             {
+                alert("please enter the name");
+                name.focus();
+                return;
+             }
+             if (!name.value.match(/^[A-Za-z ]+$/))
+             {
+                alert("name should contain only alphabets");
+                name.focus();
+                return;
+             }
+             if (name.value.length<2)
+             {
+                alert("name should be in 2 characters")
+                name.focus();
+                return;
+             }    
+             if(age.value==="")
+             {
+                alert("please enter the age")
+                age.focus();
+                return;
+             }
+             let a = parseFloat(age.value);
+             if((a<1)||(a>100))
+             {
+                alert("age should be between 1 and 100")
+                age.focus();
+                return;
+             }
+             if (wt.value=="")
+             {
+                alert("please enter the weight")
+                wt.focus();
+                return;
+             }
+             let w = parseFloat(wt.value);
+             if(w<10)
+             {
+                alert("weight should be minimum 10kg")
+                name.focus();
+                return;
+             }
+             if(ft.value=="")
+             {
+                alert("please enter the feet")
+                ft.focus();
+                return;
+             }
+             let f = parseFloat(ft.value);
+             if ((f<1)||(f>7))
+             {
+                alert("feet should be between 1 and 7");
+                name.focus();
+                return;
+             }
+             if(inch.value==="")
+             {
+                alert("please enter inch");
+                inch.focus();
+                return;
+             }
+             let i = parseFloat(inch.value);
+             if((i<0)||(i>11))
+             {
+                alert("inch should be between 0 to 11");
+                name.focus;
+                return;
+             }
+              
+             let hm = ((f*12)+i)*0.0254;
+
+             localStorage.setItem("name",name.value);
+             localStorage.setItem("age",a);
+             localStorage.setItem("wt",w);
+             localStorage.setItem("hm",hm);
+             window.location.href="bmicalci.html";
+            }
+        </script>
+    </head>
+    <body>
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="Aboutus.html">Aboutus</a>
+        </div>
+        <script>
+           localStorage.removeItem("name");
+           localStorage.removeItem("age");
+           localStorage.removeItem("wt");
+           localStorage.removeItem("hm");
+        </script>
+        <h1>
+            Fill the Form
+        </h1>
+        <form onsubmit="check(event)">
+            <table border="5">
+                <tr>
+                    <td>
+                        <label>Name</label>
+                    </td>
+                    <td>
+                    <input type="text"  id="id_name"
+                    placeholder="Enter Your Name"/>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
+                    <label>Age</label>
+                    </td>
+                    <td>
+                    <input type="text"  id="id_age"
+                    placeholder="Enter Your Age"/>
+                    </td>
+                    </tr>
+                    <tr>
+                    <td>
+                    <label>Weight(in Kg)</label>
+                    </td>
+                    <td>
+                    <input type="number"  step="0.01"  id="id_wt"
+                    placeholder="Enter Your Weight in Kg"/>
+                    </td>
+                    </tr>
+                     <tr>
+                    <td>
+                    <label>Feet</label>
+                    </td>
+                    <td>
+                    <input type="number"  step="0.01"  id="id_ft"
+                    placeholder="Enter Feet"/>
+                    </td>
+                    </tr>
+                     <tr>
+                    <td>
+                    <label>Inches</label>
+                    </td>
+                    <td>
+                    <input type="number"  step="0.01"  id="id_inch"
+                    placeholder="Enter Inches"/>
+                    </td>
+                    </tr>
+            </table>
+            <br/>
+            <input type="submit"/>
+            <input type="reset"/>
+        </form>
+    </body>
+</html>
